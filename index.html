@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🍋 Lemonade Stand</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --y:#F5C518;--yd:#C9A000;--yl:#FFF8D6;--yp:#FFFDE7;
+  --g:#22C55E;--gd:#16A34A;
+  --r:#EF4444;--rd:#DC2626;
+  --o:#F97316;
+  --bg:#FFFDE7;--surf:#FFFFFF;--surf2:#FFF9E0;--surf3:#FFF3C4;
+  --tx:#1C1A00;--tx2:#6B6435;--tx3:#A09660;
+  --bd:rgba(0,0,0,0.10);--bd2:rgba(0,0,0,0.18);
+  --sh:0 2px 16px rgba(0,0,0,0.09);
+  --r1:14px;--r2:10px;--r3:6px;
+  --tab-h:60px;
+}
+[data-theme=dark]{
+  --bg:#18160A;--surf:#22200E;--surf2:#2A2812;--surf3:#322F16;
+  --tx:#F5EFD0;--tx2:#BFB87A;--tx3:#7A7348;
+  --bd:rgba(255,255,255,0.09);--bd2:rgba(255,255,255,0.18);
+  --sh:0 2px 16px rgba(0,0,0,0.45);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden;transition:background .25s,color .25s;}
+h1,h2,.brand,.num{font-family:'Fredoka One',cursive;}
+
+/* HEADER */
+.hdr{background:var(--y);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;box-shadow:0 2px 10px rgba(0,0,0,0.2);}
+.brand{font-size:1.5rem;color:#2C2000;display:flex;align-items:center;gap:8px;}
+.hdr-btns{display:flex;gap:8px;}
+.ibtn{background:rgba(0,0,0,0.12);border:none;border-radius:50%;width:40px;height:40px;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .15s;}
+.ibtn:active{transform:scale(.88);}
+
+/* NAV */
+.nav{display:flex;background:var(--surf);border-bottom:1.5px solid var(--bd);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;position:sticky;top:64px;z-index:190;}
+.nav::-webkit-scrollbar{display:none;}
+.tbtn{flex:0 0 auto;min-width:72px;padding:8px 6px;background:none;border:none;border-bottom:3px solid transparent;font-family:'Nunito',sans-serif;font-weight:800;font-size:.68rem;color:var(--tx2);cursor:pointer;transition:all .2s;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:2px;}
+.tbtn .ti{font-size:1.15rem;}
+.tbtn.on{color:var(--yd);border-bottom-color:var(--y);}
+
+/* PAGES */
+.pg{display:none;padding:14px 14px 90px;max-width:500px;margin:0 auto;}
+.pg.on{display:block;}
+
+/* CARD */
+.card{background:var(--surf);border-radius:var(--r1);padding:14px;margin-bottom:12px;box-shadow:var(--sh);border:1px solid var(--bd);}
+.ctitle{font-size:.75rem;font-weight:800;color:var(--tx2);text-transform:uppercase;letter-spacing:.7px;margin-bottom:10px;}
+
+/* STAT GRID */
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+.sc{background:var(--surf2);border-radius:var(--r2);padding:12px 13px;border:1px solid var(--bd);}
+.slbl{font-size:.68rem;color:var(--tx2);font-weight:800;text-transform:uppercase;letter-spacing:.4px;}
+.sval{font-size:1.55rem;font-family:'Fredoka One',cursive;color:var(--tx);margin-top:1px;}
+.sval.g{color:var(--gd);}
+.sval.y{color:var(--yd);}
+.sval.r{color:var(--rd);}
+
+/* HERO CARD */
+.hero{background:var(--y);border-radius:var(--r1);padding:18px;margin-bottom:12px;border:none;}
+.hero .slbl{color:rgba(44,32,0,.6);}
+.hero .sval{color:#2C2000;font-size:2.8rem;}
+.hero .sub{color:rgba(44,32,0,.55);font-size:.82rem;font-weight:700;margin-top:2px;}
+
+/* BUTTONS */
+.btn{border:none;border-radius:var(--r2);font-family:'Nunito',sans-serif;font-weight:800;cursor:pointer;transition:transform .13s,opacity .13s;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:.95rem;}
+.btn:active{transform:scale(.94);}
+.btn-y{background:var(--y);color:#2C2000;padding:15px 20px;width:100%;margin-top:10px;font-size:1rem;}
+.btn-g{background:var(--g);color:#fff;padding:15px 20px;width:100%;margin-top:10px;font-size:1rem;}
+.btn-r{background:var(--r);color:#fff;padding:10px 14px;font-size:.83rem;}
+.btn-o{background:var(--o);color:#fff;padding:10px 14px;font-size:.83rem;}
+.btn-ghost{background:transparent;border:1.5px solid var(--bd2);color:var(--tx);padding:10px 14px;font-size:.83rem;}
+.btn-sm{padding:8px 13px;font-size:.8rem;}
+
+/* SIZE PICKER */
+.szpick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0;}
+.szcard{border:2.5px solid var(--bd);border-radius:var(--r2);padding:14px 10px;text-align:center;cursor:pointer;transition:all .18s;background:var(--surf2);}
+.szcard.on{border-color:var(--y);background:var(--yl);}
+.szcard .em{font-size:2rem;}
+.szcard .sznm{font-weight:800;font-size:.88rem;margin-top:3px;}
+.szcard .szpr{font-size:1.05rem;font-family:'Fredoka One',cursive;color:var(--yd);}
+
+/* QTY */
+.qtc{display:flex;align-items:center;justify-content:center;gap:18px;margin:10px 0;}
+.qbtn{width:48px;height:48px;border-radius:50%;background:var(--yl);border:2.5px solid var(--y);font-size:1.5rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .13s;color:var(--tx);}
+.qbtn:active{transform:scale(.88);}
+.qdsp{font-size:2.2rem;font-family:'Fredoka One',cursive;min-width:54px;text-align:center;}
+
+/* INPUTS */
+input[type=number],input[type=text],textarea,select{
+  background:var(--surf2);border:1.5px solid var(--bd2);border-radius:var(--r2);
+  padding:11px 13px;font-family:'Nunito',sans-serif;font-size:.95rem;color:var(--tx);width:100%;
+  transition:border-color .2s;-webkit-appearance:none;}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--y);}
+textarea{resize:vertical;min-height:70px;}
+.irow{display:flex;align-items:center;gap:10px;margin-bottom:9px;}
+.ilbl{font-size:.8rem;font-weight:800;color:var(--tx2);min-width:70px;}
+
+/* SALE LOG */
+.sli{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bd);animation:slin .25s ease;}
+.sli:last-child{border-bottom:none;}
+@keyframes slin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.sll{display:flex;flex-direction:column;gap:1px;}
+.slnm{font-weight:700;font-size:.88rem;}
+.sltm{font-size:.72rem;color:var(--tx2);}
+.slam{font-family:'Fredoka One',cursive;font-size:1.1rem;color:var(--gd);}
+
+/* CALCULATOR */
+.cdsp{background:var(--surf2);border-radius:var(--r2);padding:12px 14px;font-family:'Fredoka One',cursive;font-size:2rem;text-align:right;margin-bottom:10px;min-height:58px;border:1px solid var(--bd);word-break:break-all;color:var(--tx);}
+.cexpr{font-size:.78rem;color:var(--tx2);text-align:right;min-height:16px;margin-bottom:3px;font-family:'Nunito',sans-serif;}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;}
+.cbtn{border:1px solid var(--bd);border-radius:var(--r2);padding:17px 8px;font-family:'Fredoka One',cursive;font-size:1.1rem;cursor:pointer;transition:transform .1s;color:var(--tx);background:var(--surf2);}
+.cbtn:active{transform:scale(.90);}
+.cbtn.op{background:var(--yl);color:var(--yd);}
+.cbtn.eq{background:var(--y);color:#2C2000;grid-column:span 2;}
+.cbtn.cl{background:var(--r);color:#fff;}
+.cbtn.s2{grid-column:span 2;}
+
+/* SPLIT */
+.mdbtn{flex:1;padding:11px;border-radius:var(--r2);border:1.5px solid var(--bd2);background:var(--surf2);font-family:'Nunito',sans-serif;font-weight:800;font-size:.83rem;cursor:pointer;color:var(--tx);transition:all .2s;}
+.mdbtn.on{background:var(--y);border-color:var(--y);color:#2C2000;}
+.prow{display:flex;gap:8px;align-items:center;margin-bottom:6px;}
+.prow input[type=text]{flex:1.6;}
+.prow input[type=number]{flex:1;}
+.ptot{font-size:.78rem;font-weight:800;padding:5px 10px;border-radius:var(--r3);display:inline-block;margin-top:6px;}
+.ptot.ok{background:#d1fae5;color:#065f46;}
+.ptot.err{background:#fee2e2;color:#991b1b;}
+[data-theme=dark] .ptot.ok{background:#064e3b;color:#6ee7b7;}
+[data-theme=dark] .ptot.err{background:#7f1d1d;color:#fca5a5;}
+.sri{display:flex;justify-content:space-between;align-items:center;background:var(--surf2);border-radius:var(--r2);padding:10px 13px;border:1px solid var(--bd);animation:slin .2s ease;margin-bottom:7px;}
+.srp{font-size:.78rem;color:var(--tx2);}
+.sra{font-family:'Fredoka One',cursive;font-size:1.15rem;color:var(--gd);}
+
+/* HISTORY */
+.hitem{display:flex;justify-content:space-between;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--bd);}
+.hitem:last-child{border-bottom:none;}
+.hdt{font-size:.72rem;color:var(--tx2);font-weight:700;}
+.haddr{font-size:.72rem;color:var(--tx3);}
+.hsal{font-size:.82rem;color:var(--tx2);}
+.htot{font-family:'Fredoka One',cursive;font-size:1.25rem;color:var(--yd);}
+.hname{font-weight:800;font-size:.9rem;}
+.hbadge{display:inline-block;background:var(--y);color:#2C2000;font-size:.62rem;font-weight:800;padding:2px 7px;border-radius:50px;margin-left:6px;vertical-align:middle;}
+
+/* LEADERBOARD */
+.lbrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd);}
+.lbrow:last-child{border-bottom:none;}
+.lbrank{font-family:'Fredoka One',cursive;font-size:1.4rem;min-width:32px;text-align:center;}
+.lbinfo{flex:1;}
+.lbnm{font-weight:800;font-size:.9rem;}
+.lbsub{font-size:.72rem;color:var(--tx2);}
+.lbamt{font-family:'Fredoka One',cursive;font-size:1.2rem;color:var(--yd);}
+
+/* BLACKLIST */
+.blitem{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bd);}
+.blitem:last-child{border-bottom:none;}
+.blname{font-weight:800;font-size:.9rem;color:var(--rd);}
+.blreason{font-size:.75rem;color:var(--tx2);}
+.bldate{font-size:.7rem;color:var(--tx3);}
+
+/* TIPS */
+.tip-card{background:var(--surf2);border-left:4px solid var(--y);border-radius:0 var(--r2) var(--r2) 0;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:all .2s;}
+.tip-card:active{transform:scale(.98);}
+.tip-cat{font-size:.65rem;font-weight:800;color:var(--yd);text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px;}
+.tip-txt{font-size:.85rem;color:var(--tx);line-height:1.5;}
+.tip-filter{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.tfc{padding:7px 12px;border-radius:50px;border:1.5px solid var(--bd2);background:var(--surf2);font-family:'Nunito',sans-serif;font-weight:700;font-size:.75rem;cursor:pointer;color:var(--tx);transition:all .2s;}
+.tfc.on{background:var(--y);border-color:var(--y);color:#2C2000;}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(90px);background:#2C2000;color:var(--y);padding:11px 22px;border-radius:50px;font-weight:800;font-size:.88rem;z-index:999;transition:transform .28s ease;white-space:nowrap;font-family:'Fredoka One',cursive;pointer-events:none;}
+.toast.on{transform:translateX(-50%) translateY(0);}
+
+/* EMPTY */
+.empty{text-align:center;padding:28px 16px;color:var(--tx2);}
+.empty-em{font-size:2.8rem;}
+.empty-tx{font-size:.85rem;margin-top:7px;}
+
+/* MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;align-items:center;justify-content:center;padding:16px;}
+.modal-bg.on{display:flex;}
+.modal{background:var(--surf);border-radius:var(--r1);padding:20px;width:100%;max-width:400px;max-height:90vh;overflow-y:auto;}
+.modal-title{font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:14px;}
+
+/* SECTION HEADER */
+.shdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+hr.dash{border:none;border-top:1.5px dashed var(--bd);margin:12px 0;}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="brand">🍋 Lemon Stand</div>
+  <div class="hdr-btns">
+    <button class="ibtn" id="themeBtn" title="Toggle theme">☀️</button>
+  </div>
+</header>
+
+<nav class="nav">
+  <button class="tbtn on" data-pg="sell"><span class="ti">🛒</span>Sell</button>
+  <button class="tbtn" data-pg="event"><span class="ti">📊</span>Event</button>
+  <button class="tbtn" data-pg="history"><span class="ti">📅</span>History</button>
+  <button class="tbtn" data-pg="leader"><span class="ti">🏆</span>Board</button>
+  <button class="tbtn" data-pg="calc"><span class="ti">🔢</span>Calc</button>
+  <button class="tbtn" data-pg="split"><span class="ti">✂️</span>Split</button>
+  <button class="tbtn" data-pg="tips"><span class="ti">💡</span>Tips</button>
+  <button class="tbtn" data-pg="donate"><span class="ti">❤️</span>Donate</button>
+  <button class="tbtn" data-pg="black"><span class="ti">🚫</span>Block</button>
+</nav>
+
+<!-- ═══ SELL ═══ -->
+<div class="pg on" id="pg-sell">
+  <div class="sgrid">
+    <div class="sc"><div class="slbl">Event Total</div><div class="sval g" id="ev-total">$0.00</div></div>
+    <div class="sc"><div class="slbl">Career Total</div><div class="sval y" id="career-sm">$0.00</div></div>
+  </div>
+  <div class="card">
+    <div class="ctitle">🍋 Original Lemonade</div>
+    <div class="szpick">
+      <div class="szcard on" data-sz="small" onclick="selSz('small')">
+        <div class="em">🥤</div><div class="sznm">Small Cup</div>
+        <div class="szpr" id="pr-sm-lbl">$1.00</div>
+      </div>
+      <div class="szcard" data-sz="large" onclick="selSz('large')">
+        <div class="em">🍺</div><div class="sznm">Big Cup</div>
+        <div class="szpr" id="pr-lg-lbl">$2.00</div>
+      </div>
+    </div>
+    <div class="ctitle" style="margin-top:10px">Quantity</div>
+    <div class="qtc">
+      <button class="qbtn" onclick="chgQty(-1)">−</button>
+      <div class="qdsp" id="qty-dsp">1</div>
+      <button class="qbtn" onclick="chgQty(1)">+</button>
+    </div>
+    <div style="text-align:center;font-family:'Fredoka One',cursive;font-size:1.2rem;color:var(--tx2)">
+      Sale: <span id="sale-prev" style="color:var(--gd)">$1.00</span>
+    </div>
+    <button class="btn btn-g" onclick="recSale()">✅ Record Sale</button>
+  </div>
+  <div class="card">
+    <div class="ctitle">⚙️ Prices</div>
+    <div class="irow"><div class="ilbl">Small 🥤</div><input type="number" id="p-sm" value="1.00" step="0.25" min="0" oninput="updPrices()"></div>
+    <div class="irow"><div class="ilbl">Big 🍺</div><input type="number" id="p-lg" value="2.00" step="0.25" min="0" oninput="updPrices()"></div>
+  </div>
+</div>
+
+<!-- ═══ EVENT ═══ -->
+<div class="pg" id="pg-event">
+  <div class="card" style="background:var(--y);border:none;">
+    <div class="slbl" style="color:rgba(44,32,0,.55)">🎪 Current Event</div>
+    <div style="font-family:'Fredoka One',cursive;font-size:1.6rem;color:#2C2000;margin-top:2px;" id="ev-name-dsp">Unnamed Event</div>
+    <div style="font-size:.78rem;color:rgba(44,32,0,.5);margin-top:2px;" id="ev-addr-dsp"></div>
+  </div>
+  <div class="sgrid">
+    <div class="sc"><div class="slbl">💰 Total</div><div class="sval g" id="ev-tot-big">$0.00</div></div>
+    <div class="sc"><div class="slbl">🛒 Sales</div><div class="sval y" id="ev-cnt">0</div></div>
+  </div>
+  <div class="sgrid">
+    <div class="sc"><div class="slbl">🥤 Small</div><div class="sval" id="ev-sm-cnt">0</div></div>
+    <div class="sc"><div class="slbl">🍺 Big</div><div class="sval" id="ev-lg-cnt">0</div></div>
+  </div>
+  <div class="card">
+    <div class="ctitle">🎪 Event Setup</div>
+    <div class="irow"><div class="ilbl">Name</div><input type="text" id="ev-name-inp" placeholder="e.g. Summer Fair 2025" oninput="updEvName()"></div>
+    <div class="irow"><div class="ilbl">Address</div><input type="text" id="ev-addr-inp" placeholder="e.g. 123 Main St" oninput="updEvAddr()"></div>
+  </div>
+  <div class="card">
+    <div class="shdr">
+      <div class="ctitle" style="margin-bottom:0">Recent Sales</div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-o btn-sm" onclick="openSaveModal()">💾 Save Event</button>
+        <button class="btn btn-r btn-sm" onclick="clearEvent()">🗑 Clear</button>
+      </div>
+    </div>
+    <div id="ev-log"><div class="empty"><div class="empty-em">🍋</div><div class="empty-tx">No sales yet!</div></div></div>
+  </div>
+</div>
+
+<!-- ═══ HISTORY ═══ -->
+<div class="pg" id="pg-history">
+  <div class="hero">
+    <div class="slbl">🏆 Career Total Earned</div>
+    <div class="sval" id="career-big">$0.00</div>
+    <div class="sub" id="career-sub">0 events · 0 cups sold</div>
+  </div>
+  <div class="card">
+    <div class="shdr">
+      <div class="ctitle" style="margin-bottom:0">All Events</div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-r btn-sm" onclick="nukeSales()" style="background:#7f1d1d">🚨 Emergency Clear</button>
+        <button class="btn btn-ghost btn-sm" onclick="clearHist()">Clear All</button>
+      </div>
+    </div>
+    <div id="hist-list"><div class="empty"><div class="empty-em">📅</div><div class="empty-tx">No events saved yet</div></div></div>
+  </div>
+</div>
+
+<!-- ═══ LEADERBOARD ═══ -->
+<div class="pg" id="pg-leader">
+  <div class="sgrid">
+    <div class="sc"><div class="slbl">🥇 Best Event</div><div class="sval y" id="lb-best">—</div></div>
+    <div class="sc"><div class="slbl">📈 Best Day $</div><div class="sval g" id="lb-best-amt">$0.00</div></div>
+  </div>
+  <div class="card">
+    <div class="ctitle">🏆 Top Events by Revenue</div>
+    <div id="lb-list"><div class="empty"><div class="empty-em">🏆</div><div class="empty-tx">Save events to see the leaderboard</div></div></div>
+  </div>
+  <div class="card">
+    <div class="ctitle">📊 Stats</div>
+    <div id="lb-stats" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"></div>
+  </div>
+</div>
+
+<!-- ═══ CALCULATOR ═══ -->
+<div class="pg" id="pg-calc">
+  <div class="card">
+    <div class="cexpr" id="c-expr"></div>
+    <div class="cdsp" id="c-dsp">0</div>
+    <div class="cgrid">
+      <button class="cbtn cl" onclick="cAC()">AC</button>
+      <button class="cbtn cl" style="background:var(--o)" onclick="cCE()">CE</button>
+      <button class="cbtn op" onclick="cPct()">%</button>
+      <button class="cbtn op" onclick="cOp('/')">÷</button>
+      <button class="cbtn" onclick="cN('7')">7</button>
+      <button class="cbtn" onclick="cN('8')">8</button>
+      <button class="cbtn" onclick="cN('9')">9</button>
+      <button class="cbtn op" onclick="cOp('*')">×</button>
+      <button class="cbtn" onclick="cN('4')">4</button>
+      <button class="cbtn" onclick="cN('5')">5</button>
+      <button class="cbtn" onclick="cN('6')">6</button>
+      <button class="cbtn op" onclick="cOp('-')">−</button>
+      <button class="cbtn" onclick="cN('1')">1</button>
+      <button class="cbtn" onclick="cN('2')">2</button>
+      <button class="cbtn" onclick="cN('3')">3</button>
+      <button class="cbtn op" onclick="cOp('+')">+</button>
+      <button class="cbtn s2" onclick="cN('0')">0</button>
+      <button class="cbtn" onclick="cDot()">.</button>
+      <button class="cbtn op" onclick="cBk()">⌫</button>
+      <button class="cbtn eq" onclick="cEq()" style="grid-column:span 4;margin-top:2px">= Calculate</button>
+    </div>
+    <div style="text-align:center;margin-top:10px;display:flex;gap:8px;justify-content:center">
+      <button class="btn btn-ghost btn-sm" onclick="c2split()">✂️ → Splitter</button>
+      <button class="btn btn-ghost btn-sm" onclick="c2tip()">💡 Tip Calc</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SPLIT ═══ -->
+<div class="pg" id="pg-split">
+  <div class="card">
+    <div class="ctitle">💵 Amount to Split</div>
+    <input type="number" id="sp-amt" placeholder="e.g. 25.00" step="0.01" min="0" oninput="updSplit()" style="margin-bottom:12px">
+    <div class="ctitle">👥 People</div>
+    <div class="qtc" style="margin-bottom:0">
+      <button class="qbtn" onclick="chgPpl(-1)">−</button>
+      <div class="qdsp" id="ppl-dsp">2</div>
+      <button class="qbtn" onclick="chgPpl(1)">+</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ctitle">Mode</div>
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <button class="mdbtn on" data-md="even" onclick="setSpMode('even')">⚖️ Even</button>
+      <button class="mdbtn" data-md="odd" onclick="setSpMode('odd')">🎲 Odd %</button>
+      <button class="mdbtn" data-md="custom" onclick="setSpMode('custom')">🎯 Custom</button>
+    </div>
+    <div id="odd-note" style="display:none;background:var(--surf2);border-radius:var(--r2);padding:10px;font-size:.8rem;color:var(--tx2);margin-bottom:10px">
+      💡 Odd split: The first person gets a slightly different share so all amounts are whole cents.
+    </div>
+    <div id="cust-sec" style="display:none;margin-bottom:12px">
+      <div class="ctitle">Custom Percentages</div>
+      <div id="pct-inps"></div>
+      <div id="pct-tot" class="ptot ok">Total: 100%</div>
+    </div>
+    <button class="btn btn-y" onclick="updSplit()">🍋 Calculate Split</button>
+  </div>
+  <div class="card" id="sp-res-card" style="display:none">
+    <div class="ctitle">💰 Results</div>
+    <div id="sp-results"></div>
+  </div>
+</div>
+
+<!-- ═══ TIPS ═══ -->
+<div class="pg" id="pg-tips">
+  <div class="card" style="background:var(--y);border:none;padding:14px 16px;">
+    <div style="font-family:'Fredoka One',cursive;font-size:1.3rem;color:#2C2000">💡 Selling Tips</div>
+    <div style="font-size:.8rem;color:rgba(44,32,0,.6);margin-top:3px">Tap any tip to copy it!</div>
+  </div>
+  <div style="margin-bottom:12px">
+    <input type="text" id="tip-search" placeholder="🔍 Search tips..." oninput="filterTips()" style="margin-bottom:8px">
+    <div class="tip-filter" id="tip-cats"></div>
+  </div>
+  <div id="tips-list"></div>
+</div>
+
+
+<!-- ═══ DONATIONS ═══ -->
+<div class="pg" id="pg-donate">
+  <div class="hero">
+    <div class="slbl">❤️ Donations Raised</div>
+    <div class="sval" id="don-total">$0.00</div>
+    <div class="sub">Supporters helping your lemonade stand grow 🍋</div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">❤️ New Donation</div>
+
+    <div class="irow">
+      <div class="ilbl">Name</div>
+      <input type="text" id="don-name" placeholder="Supporter name">
+    </div>
+
+    <div class="irow">
+      <div class="ilbl">Amount</div>
+      <input type="number" id="don-amt" placeholder="5.00" min="1" step="0.25">
+    </div>
+
+    <div class="ctitle" style="margin-top:10px">Quick Amounts</div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+      <button class="btn btn-y btn-sm" onclick="quickDon(1)" style="margin-top:0">$1</button>
+      <button class="btn btn-y btn-sm" onclick="quickDon(5)" style="margin-top:0">$5</button>
+      <button class="btn btn-y btn-sm" onclick="quickDon(10)" style="margin-top:0">$10</button>
+      <button class="btn btn-y btn-sm" onclick="quickDon(20)" style="margin-top:0">$20</button>
+    </div>
+
+    <button class="btn btn-g" onclick="addDonation()">❤️ Record Donation</button>
+  </div>
+
+  <div class="card">
+    <div class="shdr">
+      <div class="ctitle" style="margin-bottom:0">Recent Donations</div>
+      <button class="btn btn-r btn-sm" onclick="clearDonations()">🗑 Clear</button>
+    </div>
+
+    <div id="don-list">
+      <div class="empty">
+        <div class="empty-em">❤️</div>
+        <div class="empty-tx">No donations yet</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ BLACKLIST ═══ -->
+<div class="pg" id="pg-black">
+  <div class="card" style="background:#7f1d1d;border:none;">
+    <div style="font-family:'Fredoka One',cursive;font-size:1.3rem;color:#fca5a5">🚫 Customer Blacklist</div>
+    <div style="font-size:.78rem;color:rgba(252,165,165,.7);margin-top:2px">Block trouble customers from your stand</div>
+  </div>
+  <div class="card">
+    <div class="ctitle">➕ Add to Blacklist</div>
+    <div class="irow"><div class="ilbl">Name</div><input type="text" id="bl-name" placeholder="Customer name"></div>
+    <div class="irow"><div class="ilbl">Reason</div><input type="text" id="bl-reason" placeholder="Why banned?"></div>
+    <button class="btn btn-r" style="width:100%;margin-top:8px" onclick="addBlack()">🚫 Add to Blacklist</button>
+  </div>
+  <div class="card">
+    <div class="shdr">
+      <div class="ctitle" style="margin-bottom:0">Blocked Customers (<span id="bl-cnt">0</span>)</div>
+      <button class="btn btn-ghost btn-sm" onclick="clearBlack()">Clear All</button>
+    </div>
+    <div id="bl-list"><div class="empty"><div class="empty-em">✅</div><div class="empty-tx">No blocked customers</div></div></div>
+  </div>
+</div>
+
+<!-- SAVE EVENT MODAL -->
+<div class="modal-bg" id="save-modal">
+  <div class="modal">
+    <div class="modal-title">💾 Save Event</div>
+    <div class="irow"><div class="ilbl">Name</div><input type="text" id="modal-name" placeholder="Event name"></div>
+    <div class="irow"><div class="ilbl">Address</div><input type="text" id="modal-addr" placeholder="Location address"></div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-g" style="flex:2;margin-top:0" onclick="saveEvent()">💾 Save to History</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════
+// STATE
+// ═══════════════════════════════
+const DEF = {
+  pSm:1.00, pLg:2.00,
+  evSales:[], evName:'', evAddr:'',
+  history:[], blacklist:[], donations:[],
+  theme:'light'
+};
+let S = load();
+
+function load(){
+  try{
+    const d = JSON.parse(localStorage.getItem('ls2025'));
+    if(d) return Object.assign({},DEF,d);
+  }catch(e){}
+  return Object.assign({},DEF);
+}
+function save(){
+  try{ localStorage.setItem('ls2025',JSON.stringify(S)); }catch(e){}
+}
+
+// Cookie backup
+function setCookie(n,v,d){
+  const e=new Date(); e.setTime(e.getTime()+d*864e5);
+  document.cookie=n+'='+encodeURIComponent(v)+';expires='+e.toUTCString()+';path=/;SameSite=Lax';
+}
+function getCookie(n){
+  const m=document.cookie.match('(^|;) ?'+n+'=([^;]*)(;|$)');
+  return m?decodeURIComponent(m[2]):null;
+}
+function backupCookies(){
+  try{
+    setCookie('ls_hist',JSON.stringify(S.history),365);
+    setCookie('ls_career',careerTotal().toFixed(2),365);
+    setCookie('ls_bl',JSON.stringify(S.blacklist),365);
+  }catch(e){}
+}
+// Restore blacklist/history from cookies if LS empty
+if(!S.history.length){
+  try{const c=getCookie('ls_hist');if(c)S.history=JSON.parse(c);}catch(e){}
+}
+if(!S.blacklist.length){
+  try{const c=getCookie('ls_bl');if(c)S.blacklist=JSON.parse(c);}catch(e){}
+}
+
+// ═══════════════════════════════
+// THEME
+// ═══════════════════════════════
+let dark = S.theme==='dark';
+function applyTheme(){
+  document.body.setAttribute('data-theme',dark?'dark':'');
+  document.getElementById('themeBtn').textContent=dark?'🌙':'☀️';
+  S.theme=dark?'dark':'light';save();
+}
+applyTheme();
+document.getElementById('themeBtn').onclick=()=>{dark=!dark;applyTheme();};
+
+// ═══════════════════════════════
+// NAV
+// ═══════════════════════════════
+document.querySelectorAll('.tbtn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.tbtn').forEach(x=>x.classList.remove('on'));
+    document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    const pg=document.getElementById('pg-'+b.dataset.pg);
+    if(pg)pg.classList.add('on');
+    const p=b.dataset.pg;
+    if(p==='event')rendEvent();
+    if(p==='history')rendHist();
+    if(p==='leader')rendLeader();
+    if(p==='tips')rendTips();
+    if(p==='donate')rendDonations();
+    if(p==='black')rendBlack();
+    if(p==='split')rendPctInps();
+  });
+});
+
+// ═══════════════════════════════
+// TOAST
+// ═══════════════════════════════
+let toastT;
+function toast(m){
+  const t=document.getElementById('toast');
+  t.textContent=m; t.classList.add('on');
+  clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),2200);
+}
+
+// ═══════════════════════════════
+// SELL
+// ═══════════════════════════════
+let selSz_='small', qty_=1;
+
+function selSz(s){
+  selSz_=s;
+  document.querySelectorAll('.szcard').forEach(c=>c.classList.remove('on'));
+  document.querySelector('[data-sz="'+s+'"]').classList.add('on');
+  updPrev();
+}
+function chgQty(d){
+  qty_=Math.max(1,qty_+d);
+  document.getElementById('qty-dsp').textContent=qty_;
+  updPrev();
+}
+function updPrices(){
+  S.pSm=parseFloat(document.getElementById('p-sm').value)||1;
+  S.pLg=parseFloat(document.getElementById('p-lg').value)||2;
+  document.getElementById('pr-sm-lbl').textContent='$'+S.pSm.toFixed(2);
+  document.getElementById('pr-lg-lbl').textContent='$'+S.pLg.toFixed(2);
+  updPrev(); save();
+}
+function updPrev(){
+  const pr=selSz_==='small'?S.pSm:S.pLg;
+  document.getElementById('sale-prev').textContent='$'+(pr*qty_).toFixed(2);
+}
+function recSale(){
+  const pr=selSz_==='small'?S.pSm:S.pLg;
+  const tot=pr*qty_;
+  S.evSales.push({sz:selSz_,qty:qty_,pr,tot,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),ts:Date.now()});
+  save();
+  updTotals();
+  toast('+$'+tot.toFixed(2)+' 🍋 Sold!');
+  qty_=1; document.getElementById('qty-dsp').textContent='1'; updPrev();
+}
+
+function evTotal(){return S.evSales.reduce((a,x)=>a+x.tot,0);}
+function careerTotal(){return S.history.reduce((a,x)=>a+x.total,0)+evTotal();}
+
+function updTotals(){
+  const et=evTotal(),ct=careerTotal();
+  document.getElementById('ev-total').textContent='$'+et.toFixed(2);
+  document.getElementById('career-sm').textContent='$'+ct.toFixed(2);
+}
+// Init sell inputs
+document.getElementById('p-sm').value=S.pSm.toFixed(2);
+document.getElementById('p-lg').value=S.pLg.toFixed(2);
+document.getElementById('pr-sm-lbl').textContent='$'+S.pSm.toFixed(2);
+document.getElementById('pr-lg-lbl').textContent='$'+S.pLg.toFixed(2);
+updPrev(); updTotals();
+
+// ═══════════════════════════════
+// EVENT
+// ═══════════════════════════════
+function updEvName(){S.evName=document.getElementById('ev-name-inp').value;save();
+  document.getElementById('ev-name-dsp').textContent=S.evName||'Unnamed Event';}
+function updEvAddr(){S.evAddr=document.getElementById('ev-addr-inp').value;save();
+  document.getElementById('ev-addr-dsp').textContent=S.evAddr||'';}
+
+function rendEvent(){
+  const et=evTotal();
+  const sm=S.evSales.filter(s=>s.sz==='small').reduce((a,x)=>a+x.qty,0);
+  const lg=S.evSales.filter(s=>s.sz==='large').reduce((a,x)=>a+x.qty,0);
+  document.getElementById('ev-tot-big').textContent='$'+et.toFixed(2);
+  document.getElementById('ev-cnt').textContent=S.evSales.length;
+  document.getElementById('ev-sm-cnt').textContent=sm;
+  document.getElementById('ev-lg-cnt').textContent=lg;
+  document.getElementById('ev-name-inp').value=S.evName||'';
+  document.getElementById('ev-addr-inp').value=S.evAddr||'';
+  document.getElementById('ev-name-dsp').textContent=S.evName||'Unnamed Event';
+  document.getElementById('ev-addr-dsp').textContent=S.evAddr||'';
+  const log=document.getElementById('ev-log');
+  if(!S.evSales.length){log.innerHTML='<div class="empty"><div class="empty-em">🍋</div><div class="empty-tx">No sales yet!</div></div>';return;}
+  log.innerHTML=[...S.evSales].reverse().map(s=>`
+    <div class="sli">
+      <div class="sll">
+        <div class="slnm">${s.sz==='small'?'🥤 Small':'🍺 Big'} × ${s.qty}</div>
+        <div class="sltm">${s.time}</div>
+      </div>
+      <div class="slam">+$${s.tot.toFixed(2)}</div>
+    </div>`).join('');
+}
+
+function clearEvent(){
+  if(!S.evSales.length){toast('No sales to clear!');return;}
+  if(!confirm('Clear current event sales? (Save first to keep them!)'))return;
+  S.evSales=[];save();rendEvent();updTotals();toast('Event cleared 🗑');
+}
+
+function openSaveModal(){
+  if(!S.evSales.length){toast('No sales to save!');return;}
+  document.getElementById('modal-name').value=S.evName||'';
+  document.getElementById('modal-addr').value=S.evAddr||'';
+  document.getElementById('save-modal').classList.add('on');
+}
+function closeModal(){document.getElementById('save-modal').classList.remove('on');}
+
+function saveEvent(){
+  const name=document.getElementById('modal-name').value.trim()||'Unnamed Event';
+  const addr=document.getElementById('modal-addr').value.trim();
+  const sm=S.evSales.filter(s=>s.sz==='small').reduce((a,x)=>a+x.qty,0);
+  const lg=S.evSales.filter(s=>s.sz==='large').reduce((a,x)=>a+x.qty,0);
+  S.history.push({
+    name,addr,total:evTotal(),count:S.evSales.length,
+    small:sm,large:lg,
+    date:new Date().toLocaleDateString(),
+    time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),
+    ts:Date.now()
+  });
+  S.evSales=[]; S.evName=''; S.evAddr='';
+  save(); backupCookies();
+  closeModal(); updTotals(); rendEvent();
+  toast('Event saved! 🎉 +$'+S.history[S.history.length-1].total.toFixed(2));
+}
+
+document.getElementById('save-modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+// ═══════════════════════════════
+// HISTORY
+// ═══════════════════════════════
+function rendHist(){
+  const ct=careerTotal();
+  const cups=S.history.reduce((a,x)=>a+(x.small||0)+(x.large||0),0)
+    +S.evSales.reduce((a,x)=>a+x.qty,0);
+  document.getElementById('career-big').textContent='$'+ct.toFixed(2);
+  document.getElementById('career-sub').textContent=S.history.length+' event'+(S.history.length!==1?'s':'')+' · '+cups+' cups sold';
+  const list=document.getElementById('hist-list');
+  if(!S.history.length){list.innerHTML='<div class="empty"><div class="empty-em">📅</div><div class="empty-tx">No events saved yet</div></div>';return;}
+  const best=S.history.reduce((b,x)=>x.total>b.total?x:b,S.history[0]);
+  list.innerHTML=[...S.history].reverse().map(e=>`
+    <div class="hitem">
+      <div>
+        <div class="hname">${e.name}${e===best?'<span class="hbadge">🏆 Best</span>':''}</div>
+        ${e.addr?`<div class="haddr">📍 ${e.addr}</div>`:''}
+        <div class="hdt">📅 ${e.date} · ${e.time}</div>
+        <div class="hsal">${e.count} sales · 🥤 ${e.small||0} · 🍺 ${e.large||0}</div>
+      </div>
+      <div class="htot">$${e.total.toFixed(2)}</div>
+    </div>`).join('');
+}
+
+function clearHist(){
+  if(!confirm('Clear all history? Career total will reset.'))return;
+  S.history=[];save();backupCookies();rendHist();updTotals();toast('History cleared');
+}
+
+function nukeSales(){
+  if(!confirm('🚨 EMERGENCY CLEAR 🚨\n\nThis will delete ALL history AND current event sales.\n\nAre you absolutely sure?'))return;
+  if(!confirm('Last chance — this CANNOT be undone. Delete everything?'))return;
+  S.history=[];S.evSales=[];S.evName='';S.evAddr='';
+  save();backupCookies();rendHist();updTotals();
+  toast('🚨 All data cleared');
+}
+
+// ═══════════════════════════════
+// LEADERBOARD
+// ═══════════════════════════════
+function rendLeader(){
+  const h=S.history;
+  if(!h.length){
+    document.getElementById('lb-best').textContent='—';
+    document.getElementById('lb-best-amt').textContent='$0.00';
+    document.getElementById('lb-list').innerHTML='<div class="empty"><div class="empty-em">🏆</div><div class="empty-tx">Save events to see the leaderboard</div></div>';
+    document.getElementById('lb-stats').innerHTML='';
+    return;
+  }
+  const sorted=[...h].sort((a,b)=>b.total-a.total);
+  const best=sorted[0];
+  document.getElementById('lb-best').textContent=best.name;
+  document.getElementById('lb-best-amt').textContent='$'+best.total.toFixed(2);
+  const medals=['🥇','🥈','🥉'];
+  document.getElementById('lb-list').innerHTML=sorted.map((e,i)=>`
+    <div class="lbrow">
+      <div class="lbrank">${medals[i]||('#'+(i+1))}</div>
+      <div class="lbinfo">
+        <div class="lbnm">${e.name}</div>
+        <div class="lbsub">📅 ${e.date}${e.addr?' · 📍'+e.addr:''} · ${e.count} sales</div>
+      </div>
+      <div class="lbamt">$${e.total.toFixed(2)}</div>
+    </div>`).join('');
+  const totCups=h.reduce((a,x)=>a+(x.small||0)+(x.large||0),0);
+  const avg=h.length?careerTotal()/h.length:0;
+  const bestDay=sorted[0];
+  document.getElementById('lb-stats').innerHTML=`
+    <div class="sc"><div class="slbl">Total Events</div><div class="sval y">${h.length}</div></div>
+    <div class="sc"><div class="slbl">Total Cups</div><div class="sval">${totCups}</div></div>
+    <div class="sc"><div class="slbl">Avg per Event</div><div class="sval g">$${avg.toFixed(2)}</div></div>
+    <div class="sc"><div class="slbl">Career Total</div><div class="sval y">$${careerTotal().toFixed(2)}</div></div>`;
+}
+
+// ═══════════════════════════════
+// CALCULATOR (fixed state machine)
+// ═══════════════════════════════
+let cLeft=null,cOp_=null,cCurr='0',cNewNum=true,cHasEq=false;
+
+function cRender(){
+  const d=document.getElementById('c-dsp');
+  let disp=cCurr;
+  if(disp.length>12){try{disp=parseFloat(disp).toPrecision(9);}catch(e){}}
+  d.textContent=disp;
+}
+function cUpdExpr(s){document.getElementById('c-expr').textContent=s||'';}
+
+function cN(n){
+  if(cNewNum||cHasEq){cCurr=n;cNewNum=false;cHasEq=false;}
+  else cCurr=cCurr==='0'?n:cCurr+n;
+  cRender();
+}
+function cDot(){
+  if(cNewNum||cHasEq){cCurr='0.';cNewNum=false;cHasEq=false;}
+  else if(!cCurr.includes('.'))cCurr+='.';
+  cRender();
+}
+function cBk(){
+  if(cCurr.length>1)cCurr=cCurr.slice(0,-1);
+  else cCurr='0';
+  cNewNum=false;cRender();
+}
+function cCE(){cCurr='0';cNewNum=true;cRender();}
+function cAC(){cLeft=null;cOp_=null;cCurr='0';cNewNum=true;cHasEq=false;cUpdExpr('');cRender();}
+function cPct(){
+  const v=parseFloat(cCurr);
+  if(cLeft!==null&&cOp_){cCurr=String(cLeft*(v/100));}
+  else{cCurr=String(v/100);}
+  cRender();
+}
+function opSym(o){return{'/':'÷','*':'×','+':'+','-':'−'}[o]||o;}
+function cOp(op){
+  const v=parseFloat(cCurr)||0;
+  if(cLeft!==null&&!cNewNum&&!cHasEq){
+    cLeft=compute(cLeft,cOp_,v);
+    cCurr=fmtN(cLeft);
+    cRender();
+  } else if(cHasEq){
+    cLeft=v;
+  } else {
+    cLeft=v;
+  }
+  cOp_=op;cNewNum=true;cHasEq=false;
+  cUpdExpr(fmtN(cLeft)+' '+opSym(op));
+}
+function cEq(){
+  if(cLeft===null||cOp_===null)return;
+  const v=parseFloat(cCurr)||0;
+  cUpdExpr(fmtN(cLeft)+' '+opSym(cOp_)+' '+fmtN(v)+' =');
+  const res=compute(cLeft,cOp_,v);
+  cCurr=fmtN(res);
+  cLeft=null;cOp_=null;cNewNum=true;cHasEq=true;
+  cRender();
+}
+function compute(a,op,b){
+  switch(op){
+    case '+':return a+b;
+    case '-':return a-b;
+    case '*':return a*b;
+    case '/':return b!==0?a/b:0;
+  }return b;
+}
+function fmtN(n){
+  if(typeof n!=='number'||isNaN(n))return'0';
+  const r=parseFloat(n.toFixed(10));
+  return Number.isInteger(r)?String(r):String(r);
+}
+function c2split(){
+  const v=parseFloat(cCurr);
+  if(!v||v<=0){toast('Enter an amount first');return;}
+  document.getElementById('sp-amt').value=v.toFixed(2);
+  document.querySelectorAll('.tbtn').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));
+  document.querySelector('[data-pg=split]').classList.add('on');
+  document.getElementById('pg-split').classList.add('on');
+  rendPctInps();updSplit();toast('Sent to splitter!');
+}
+function c2tip(){
+  const v=parseFloat(cCurr);
+  if(!v||v<=0){toast('Enter an amount first');return;}
+  document.getElementById('sp-amt').value=v.toFixed(2);
+  document.querySelectorAll('.tbtn').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));
+  document.querySelector('[data-pg=split]').classList.add('on');
+  document.getElementById('pg-split').classList.add('on');
+  rendPctInps();updSplit();toast('Sent! Add tip % in split');
+}
+
+// ═══════════════════════════════
+// SPLITTER
+// ═══════════════════════════════
+let spPpl=2,spMode='even',spPcts=[50,50];
+
+function chgPpl(d){
+  spPpl=Math.max(2,Math.min(10,spPpl+d));
+  document.getElementById('ppl-dsp').textContent=spPpl;
+  if(spMode==='custom'){
+    spPcts=Array(spPpl).fill(0).map((_,i)=>Math.round(100/spPpl));
+    spPcts[spPpl-1]=100-spPcts.slice(0,-1).reduce((a,b)=>a+b,0);
+  }
+  rendPctInps();updSplit();
+}
+function setSpMode(m){
+  spMode=m;
+  document.querySelectorAll('.mdbtn').forEach(b=>b.classList.remove('on'));
+  document.querySelector('[data-md='+m+']').classList.add('on');
+  document.getElementById('cust-sec').style.display=m==='custom'?'block':'none';
+  document.getElementById('odd-note').style.display=m==='odd'?'block':'none';
+  rendPctInps();updSplit();
+}
+function rendPctInps(){
+  if(spMode!=='custom')return;
+  while(spPcts.length<spPpl)spPcts.push(0);
+  spPcts=spPcts.slice(0,spPpl);
+  document.getElementById('pct-inps').innerHTML=Array.from({length:spPpl},(_,i)=>`
+    <div class="prow">
+      <input type="text" value="Person ${i+1}" id="pn${i}" style="max-width:130px">
+      <input type="number" value="${spPcts[i]}" min="0" max="100" step="1" id="pp${i}" oninput="onPct(${i})">
+      <span style="font-size:.85rem;color:var(--tx2)">%</span>
+    </div>`).join('');
+  updPctTot();
+}
+function onPct(i){spPcts[i]=parseFloat(document.getElementById('pp'+i).value)||0;updPctTot();}
+function updPctTot(){
+  const sum=spPcts.reduce((a,b)=>a+b,0);
+  const el=document.getElementById('pct-tot');
+  if(el){el.textContent='Total: '+Math.round(sum*10)/10+'%';el.className='ptot '+(Math.abs(sum-100)<.5?'ok':'err');}
+}
+function updSplit(){
+  const amt=parseFloat(document.getElementById('sp-amt').value)||0;
+  if(amt<=0){document.getElementById('sp-res-card').style.display='none';return;}
+  let shares=[];
+  if(spMode==='even'||spMode==='odd'){
+    const base=Math.floor(amt*100/spPpl)/100;
+    const rem=Math.round((amt-base*spPpl)*100)/100;
+    shares=Array.from({length:spPpl},(_,i)=>({
+      name:'Person '+(i+1),
+      pct:100/spPpl,
+      amount:spMode==='odd'&&i===0?base+rem:base
+    }));
+  } else {
+    for(let i=0;i<spPpl;i++){
+      const nm=document.getElementById('pn'+i);
+      const pc=document.getElementById('pp'+i);
+      shares.push({name:nm?nm.value||'Person '+(i+1):'Person '+(i+1),pct:pc?parseFloat(pc.value)||0:0,amount:amt*(parseFloat(pc?.value||0)/100)});
+    }
+  }
+  document.getElementById('sp-results').innerHTML=shares.map(s=>`
+    <div class="sri">
+      <div>
+        <div style="font-weight:800;font-size:.9rem">${s.name}</div>
+        <div class="srp">${s.pct.toFixed(1)}% of $${amt.toFixed(2)}</div>
+      </div>
+      <div class="sra">$${s.amount.toFixed(2)}</div>
+    </div>`).join('');
+  document.getElementById('sp-res-card').style.display='block';
+}
+
+
+// ═══════════════════════════════
+// DONATIONS
+// ═══════════════════════════════
+function donationTotal(){
+  return S.donations.reduce((a,x)=>a+x.amount,0);
+}
+
+function quickDon(v){
+  document.getElementById('don-amt').value=v.toFixed(2);
+}
+
+function addDonation(){
+  const name=(document.getElementById('don-name').value||'Anonymous').trim();
+  const amount=parseFloat(document.getElementById('don-amt').value)||0;
+
+  if(amount<=0){
+    toast('Enter a donation amount!');
+    return;
+  }
+
+  S.donations.push({
+    name,
+    amount,
+    time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),
+    date:new Date().toLocaleDateString(),
+    ts:Date.now()
+  });
+
+  save();
+  rendDonations();
+
+  document.getElementById('don-name').value='';
+  document.getElementById('don-amt').value='';
+
+  toast('❤️ Donation received! +$'+amount.toFixed(2));
+}
+
+function rendDonations(){
+  document.getElementById('don-total').textContent='$'+donationTotal().toFixed(2);
+
+  const list=document.getElementById('don-list');
+
+  if(!S.donations.length){
+    list.innerHTML='<div class="empty"><div class="empty-em">❤️</div><div class="empty-tx">No donations yet</div></div>';
+    return;
+  }
+
+  list.innerHTML=[...S.donations].reverse().map(d=>`
+    <div class="sli">
+      <div class="sll">
+        <div class="slnm">❤️ ${d.name}</div>
+        <div class="sltm">${d.date} · ${d.time}</div>
+      </div>
+      <div class="slam">+$${d.amount.toFixed(2)}</div>
+    </div>
+  `).join('');
+}
+
+function clearDonations(){
+  if(!S.donations.length){
+    toast('No donations to clear!');
+    return;
+  }
+
+  if(!confirm('Clear all donations?')) return;
+
+  S.donations=[];
+  save();
+  rendDonations();
+
+  toast('Donations cleared 🗑');
+}
+
+
+// ═══════════════════════════════
+// BLACKLIST
+// ═══════════════════════════════
+function addBlack(){
+  const name=document.getElementById('bl-name').value.trim();
+  const reason=document.getElementById('bl-reason').value.trim();
+  if(!name){toast('Enter a customer name!');return;}
+  if(S.blacklist.some(b=>b.name.toLowerCase()===name.toLowerCase())){toast('Already on blacklist!');return;}
+  S.blacklist.push({name,reason,date:new Date().toLocaleDateString(),ts:Date.now()});
+  save();backupCookies();
+  document.getElementById('bl-name').value='';
+  document.getElementById('bl-reason').value='';
+  rendBlack();toast('🚫 '+name+' added to blacklist');
+}
+function removeBlack(i){
+  const name=S.blacklist[i].name;
+  S.blacklist.splice(i,1);save();backupCookies();rendBlack();toast(name+' removed from blacklist');
+}
+function clearBlack(){
+  if(!S.blacklist.length){toast('Blacklist is empty');return;}
+  if(!confirm('Clear entire blacklist?'))return;
+  S.blacklist=[];save();backupCookies();rendBlack();toast('Blacklist cleared');
+}
+function rendBlack(){
+  document.getElementById('bl-cnt').textContent=S.blacklist.length;
+  const el=document.getElementById('bl-list');
+  if(!S.blacklist.length){el.innerHTML='<div class="empty"><div class="empty-em">✅</div><div class="empty-tx">No blocked customers</div></div>';return;}
+  el.innerHTML=[...S.blacklist].reverse().map((b,i)=>`
+    <div class="blitem">
+      <div>
+        <div class="blname">🚫 ${b.name}</div>
+        ${b.reason?`<div class="blreason">${b.reason}</div>`:''}
+        <div class="bldate">Added ${b.date}</div>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="removeBlack(${S.blacklist.length-1-i})" style="flex-shrink:0">Remove</button>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════
+// TIPS (100+)
+// ═══════════════════════════════
+const TIPS=[
+  {cat:'Pricing',t:'Start at $1 for small and $2 for big cups — easy mental math for customers.'},
+  {cat:'Pricing',t:'Offer a combo deal: 2 small cups for $1.75 to move more volume.'},
+  {cat:'Pricing',t:'Consider a "pay what you want" hour at the end of the day to clear leftover inventory.'},
+  {cat:'Pricing',t:'Never price too low — it signals low quality. A premium price builds perceived value.'},
+  {cat:'Pricing',t:'Round prices to quarters ($0.25 increments) so you only need quarters as change.'},
+  {cat:'Pricing',t:'Offer a "large" upgrade for $0.50 more — it adds profit with little extra work.'},
+  {cat:'Pricing',t:'Charge more near lunch when foot traffic is highest and people are willing to spend.'},
+  {cat:'Pricing',t:'Hot day = higher prices. People pay more to cool down. Try $1.50 small on 90°F days.'},
+  {cat:'Pricing',t:'Avoid $1.99 pricing — kids and parents prefer simple round numbers.'},
+  {cat:'Pricing',t:'Track your cost per cup (lemons + sugar + cups + ice) and always charge 3× that.'},
+  {cat:'Location',t:'Set up near a park exit, not entrance — people are done exercising and thirsty.'},
+  {cat:'Location',t:'Busy sidewalk corners beat quiet neighborhood streets by 10× in traffic.'},
+  {cat:'Location',t:'Farmer\'s markets are gold — ask vendors nearby if you can set up adjacent to them.'},
+  {cat:'Location',t:'Sporting events: set up outside the venue entrance 30 minutes before start time.'},
+  {cat:'Location',t:'Hot parking lots (like outside big box stores) are prime lemonade territory.'},
+  {cat:'Location',t:'Scout your location the day before — count how many people walk by in 10 minutes.'},
+  {cat:'Location',t:'Shade for YOU is as important as visibility. A canopy tent boosts stamina.'},
+  {cat:'Location',t:'Set up downwind from food trucks — their smell draws crowds to the area.'},
+  {cat:'Location',t:'Near a playground, you sell to parents AND kids. Double market.'},
+  {cat:'Location',t:'Charity events and runs often let vendors set up for free. Ask organizers.'},
+  {cat:'Location',t:'Check local permit rules before setting up on public sidewalks or parks.'},
+  {cat:'Marketing',t:'A big, colorful handmade sign beats a small printed one. Bigger = more visible.'},
+  {cat:'Marketing',t:'Put your price on the sign in huge numbers — removes purchase friction immediately.'},
+  {cat:'Marketing',t:'Wear a fun apron or costume. People stop to take photos, then buy a cup.'},
+  {cat:'Marketing',t:'Add balloons to your stand — they\'re visible from 100+ feet away.'},
+  {cat:'Marketing',t:'Post on neighborhood Facebook groups or Nextdoor the day before your event.'},
+  {cat:'Marketing',t:'Create a name for your stand — "Sunshine Lemonade Co." sounds more legible than "Lemonade."'},
+  {cat:'Marketing',t:'Chalk arrows on the sidewalk pointing toward your stand.'},
+  {cat:'Marketing',t:'Offer free sample cups (3 oz) — once people taste it, they almost always buy.'},
+  {cat:'Marketing',t:'Call out to passersby with a friendly "Fresh lemonade, only $1!" — energy is contagious.'},
+  {cat:'Marketing',t:'A tip jar prominently labeled "Tips for college fund 😄" gets more tips.'},
+  {cat:'Marketing',t:'Hand out a business card with your Instagram or location schedule for repeat customers.'},
+  {cat:'Recipe',t:'Squeeze lemons fresh — never use bottled juice. Customers can taste the difference.'},
+  {cat:'Recipe',t:'Make simple syrup (equal parts sugar + hot water) the night before so it fully dissolves.'},
+  {cat:'Recipe',t:'The ideal ratio: 1 cup lemon juice : 1 cup simple syrup : 4 cups cold water.'},
+  {cat:'Recipe',t:'Add a pinch of salt to your lemonade — it enhances sweetness without adding sugar.'},
+  {cat:'Recipe',t:'Keep a pitcher of plain water to dilute if your batch is too tart or sweet.'},
+  {cat:'Recipe',t:'Pre-mix your concentrate and add water at the stand for maximum freshness.'},
+  {cat:'Recipe',t:'Crush mint leaves and muddle them in the cup for a premium "Mint Lemonade" upsell.'},
+  {cat:'Recipe',t:'Use half limes + half lemons for a "limeade" variation that stands out.'},
+  {cat:'Recipe',t:'Freeze lemon zest into your ice cubes for a stunning presentation that wows customers.'},
+  {cat:'Recipe',t:'Carbonate with sparkling water for a fizzy option — charge an extra $0.50.'},
+  {cat:'Recipe',t:'Make a lavender simple syrup for a fancy "Lavender Lemonade" at premium prices.'},
+  {cat:'Recipe',t:'Strawberry purée blended in makes "Pink Lemonade" — kids go crazy for it.'},
+  {cat:'Operations',t:'Pre-fill cups 90% before the rush — refill the top at handoff for speed.'},
+  {cat:'Operations',t:'Use a cooler for your pitcher — lemonade warms up fast in direct sun.'},
+  {cat:'Operations',t:'Bring twice as much ice as you think you need. Ice runs out first, every time.'},
+  {cat:'Operations',t:'Keep a napkin roll on the table — customers expect it and it prevents sticky hands.'},
+  {cat:'Operations',t:'A simple cash box with $10 in change ($5 in quarters, $5 in ones) covers most transactions.'},
+  {cat:'Operations',t:'Accept Venmo or CashApp by taping a QR code to your stand — many adults carry no cash.'},
+  {cat:'Operations',t:'Track inventory: know how many lemons = how many cups so you never run short mid-event.'},
+  {cat:'Operations',t:'Bring garbage bags and keep your area spotless. Clean stand = trustworthy stand.'},
+  {cat:'Operations',t:'Set up 20 minutes earlier than planned — first customers appear earlier than expected.'},
+  {cat:'Operations',t:'Use a dedicated money belt or apron pocket — never mix personal cash with stand cash.'},
+  {cat:'Operations',t:'Label your pitchers (sweet, regular, tart) if making multiple batches to avoid mix-ups.'},
+  {cat:'Operations',t:'Bring a small folding table and chairs — standing for 4 hours is exhausting.'},
+  {cat:'Operations',t:'A battery-powered blender lets you make fresh-squeezed batches on-site for wow factor.'},
+  {cat:'Customer Service',t:'Smile and make eye contact with everyone walking by — not just people approaching.'},
+  {cat:'Customer Service',t:'Learn to say "thank you" in 2-3 languages if your neighborhood is diverse.'},
+  {cat:'Customer Service',t:'Give kids a tiny free sample — parents almost always follow up with a purchase.'},
+  {cat:'Customer Service',t:'Remember repeat customers\' names and their usual order. It creates loyalty.'},
+  {cat:'Customer Service',t:'If someone says it\'s too expensive, smile and say "Worth every sip!"'},
+  {cat:'Customer Service',t:'Have a rehearsed pitch: "Fresh-squeezed lemonade, made this morning. Small $1, large $2!"'},
+  {cat:'Customer Service',t:'Ask customers "How\'s your day going?" — genuine conversation leads to bigger tips.'},
+  {cat:'Customer Service',t:'Offer to hold a spot in line for group members still approaching — builds goodwill.'},
+  {cat:'Customer Service',t:'Handle complaints graciously. Offer a replacement cup immediately, no questions asked.'},
+  {cat:'Customer Service',t:'A loyalty punch card (10th cup free) dramatically increases repeat business.'},
+  {cat:'Weather',t:'On cloudy days, lead with warmth — "Take a break, treat yourself!"'},
+  {cat:'Weather',t:'Extreme heat (95°F+) is your best friend — have extra inventory ready.'},
+  {cat:'Weather',t:'If rain threatens, move under a covered structure or bring a canopy with side walls.'},
+  {cat:'Weather',t:'Cold days: offer a warm "hot lemonade" — honey + lemon juice + hot water.'},
+  {cat:'Weather',t:'Early morning events (markets, runs): people want refreshing, not sweet. Go light on syrup.'},
+  {cat:'Weather',t:'Afternoon slump hits around 2pm — put out a free sample tray to reignite foot traffic.'},
+  {cat:'Money',t:'Set a daily goal before you start — it keeps you motivated when it\'s slow.'},
+  {cat:'Money',t:'Track every sale (this app!). Patterns emerge: best hours, best locations.'},
+  {cat:'Money',t:'Reinvest 20% of profits into better equipment (canopy, nicer cups, blender).'},
+  {cat:'Money',t:'Compare costs per batch every week. Small savings on bulk lemons compound over time.'},
+  {cat:'Money',t:'Calculate your hourly rate after costs. Under $5/hr? Adjust prices or location.'},
+  {cat:'Money',t:'Partner with a friend and split profit 50/50 — two sellers cover twice the crowd.'},
+  {cat:'Money',t:'Keep a separate "lemonade savings" jar. Watch it grow — motivation is powerful.'},
+  {cat:'Money',t:'Offer a "VIP Jug" — 1 gallon for $10. Families and sports teams buy them instantly.'},
+  {cat:'Fun',t:'Play upbeat music from a Bluetooth speaker — it creates energy and draws people over.'},
+  {cat:'Fun',t:'Run a "spin the wheel" promo: small wins = discount, jackpot = free cup. Drives engagement.'},
+  {cat:'Fun',t:'Theme your stand seasonally: pumpkin lemonade in fall, strawberry in summer.'},
+  {cat:'Fun',t:'Create a "Wall of Fame" with photos of happy customers — ask permission first!'},
+  {cat:'Fun',t:'Host a "lemonade taste test" — two recipes, customers vote. Both sell a cup.'},
+  {cat:'Fun',t:'A guestbook where customers write their name and hometown creates a fun keepsake.'},
+  {cat:'Fun',t:'Dress up for holidays — Santa hat in December, bunny ears in spring. Memorable!'},
+  {cat:'Fun',t:'Challenge passersby: "I bet you\'ve never had lemonade THIS good." Playful banter sells.'},
+  {cat:'Growth',t:'Document your best-selling events and try to replicate the conditions next time.'},
+  {cat:'Growth',t:'Ask satisfied customers to spread the word. Word-of-mouth costs $0.'},
+  {cat:'Growth',t:'Consider a second product line (cookies, water bottles) to diversify revenue.'},
+  {cat:'Growth',t:'Email or text your regular customers when you announce a new event location.'},
+  {cat:'Growth',t:'Apply for a vendor booth at local festivals — higher foot traffic, higher revenue ceiling.'},
+  {cat:'Growth',t:'Collaborate with a food blogger or local influencer for a free feature post.'},
+  {cat:'Growth',t:'Bottle your concentrate with labels and sell it at checkout for $3-$5 per jar.'},
+  {cat:'Growth',t:'Offer catering for kids\' birthday parties — one booking can equal a full day\'s revenue.'},
+  {cat:'Growth',t:'Build a simple website or Linktree with your schedule so fans can find you.'},
+  {cat:'Growth',t:'Ask your best event organizers if they\'d let you return regularly. Lock in recurring spots.'},
+  {cat:'Health & Safety',t:'Wash hands thoroughly before and after every event, or keep hand sanitizer on the table.'},
+  {cat:'Health & Safety',t:'Keep lemonade cold (below 41°F) at all times — warm lemonade can harbor bacteria after 2 hours.'},
+  {cat:'Health & Safety',t:'Use food-safe gloves when handling ice. No bare hands in the ice bucket.'},
+  {cat:'Health & Safety',t:'Label allergens if you add any (e.g., honey instead of sugar for bee allergy awareness).'},
+  {cat:'Health & Safety',t:'Bring sunscreen and wear a hat. Heat exhaustion affects sellers more than buyers.'},
+  {cat:'Health & Safety',t:'Keep cups covered or in a dispenser — open cups attract insects.'},
+  {cat:'Health & Safety',t:'Bring a first aid kit for minor cuts from lemon squeezing.'},
+  {cat:'Mindset',t:'Your first event will be your worst and your most educational. Do it anyway.'},
+  {cat:'Mindset',t:'A slow hour isn\'t failure — it\'s data. Note the time, weather, and location in your log.'},
+  {cat:'Mindset',t:'The customer who says "too expensive" is not your customer. Move on cheerfully.'},
+  {cat:'Mindset',t:'Consistency beats perfection. A stand every Saturday beats a perfect stand twice a year.'},
+  {cat:'Mindset',t:'Celebrate every $10 milestone out loud with your team — energy is contagious.'},
+  {cat:'Mindset',t:'Never pack up early. The biggest sale of the day often comes in the last 20 minutes.'},
+  {cat:'Mindset',t:'Treat every person who walks by as a potential customer — not just those who slow down.'},
+  {cat:'Mindset',t:'Running a lemonade stand teaches sales, math, operations, and service. That\'s priceless.'},
+];
+
+const TIP_CATS=[...new Set(TIPS.map(t=>t.cat))];
+let activeCat='All';
+
+function rendTips(){
+  // Render category filters
+  const cf=document.getElementById('tip-cats');
+  cf.innerHTML=['All',...TIP_CATS].map(c=>`<button class="tfc${c===activeCat?' on':''}" onclick="setCat('${c}')">${c}</button>`).join('');
+  filterTips();
+}
+function setCat(c){activeCat=c;rendTips();}
+function filterTips(){
+  const q=(document.getElementById('tip-search').value||'').toLowerCase();
+  let tips=TIPS;
+  if(activeCat!=='All')tips=tips.filter(t=>t.cat===activeCat);
+  if(q)tips=tips.filter(t=>t.t.toLowerCase().includes(q)||t.cat.toLowerCase().includes(q));
+  document.getElementById('tips-list').innerHTML=tips.length?tips.map(t=>`
+    <div class="tip-card" onclick="copyTip('${t.t.replace(/'/g,"\\'")}')">
+      <div class="tip-cat">${t.cat}</div>
+      <div class="tip-txt">${t.t}</div>
+    </div>`).join('')
+    :'<div class="empty"><div class="empty-em">🔍</div><div class="empty-tx">No tips found</div></div>';
+}
+function copyTip(txt){
+  try{navigator.clipboard.writeText(txt);}catch(e){}
+  toast('💡 Tip copied!');
+}
+
+// ═══════════════════════════════
+// INIT
+// ═══════════════════════════════
+updTotals();
+rendBlack();
+rendTips();
+</script>
+</body>
+</html>
